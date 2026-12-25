@@ -1,0 +1,22 @@
+import { Outlet, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import Header from './Header'
+import Footer from './Footer'
+
+/** Shared page shell: header, routed page, footer. */
+export default function Layout({ navItems, cta, footer }) {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header navItems={navItems} cta={cta} />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer {...footer} />
+    </div>
+  )
+}
